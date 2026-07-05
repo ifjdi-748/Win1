@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كأس العالم 2026 — لوحة المتابعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070f18;
+    --bg2:#0c1a29;
+    --card:#0e1e30;
+    --card-line:rgba(255,255,255,0.07);
+    --turf:#1f8f5a;
+    --turf-dim:#134428;
+    --gold:#e8b94d;
+    --red:#e2564f;
+    --blue:#4f9dde;
+    --purple:#9b7fe0;
+    --text:#eef3f1;
+    --muted:#7f93a3;
+    --dim:#4d5f6d;
+    --font-display:'Bebas Neue', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+
+    --uefa:#4f9dde;
+    --conmebol:#3fd1c4;
+    --concacaf:#e2564f;
+    --caf:#3fbf6f;
+    --afc:#e8a13d;
+    --ofc:#b98be0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:var(--font-body); overflow-x:hidden; min-height:100vh;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; padding:52px 20px 30px; text-align:center; overflow:hidden;
+    background:
+      radial-gradient(ellipse 140% 100% at 20% -20%, rgba(232,185,77,0.16), transparent 55%),
+      radial-gradient(ellipse 140% 100% at 80% -20%, rgba(31,143,90,0.18), transparent 55%),
+      radial-gradient(ellipse 100% 60% at 50% 120%, rgba(79,157,222,0.12), transparent 60%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 70%);
+    border-bottom:1px solid var(--card-line);
+  }
+  .beam{position:absolute; top:-40%; width:2px; height:180%; background:linear-gradient(180deg, rgba(255,255,255,0.14), transparent 70%); transform-origin:top center; filter:blur(1px); animation:sway 7s ease-in-out infinite;}
+  .beam.b1{left:12%;} .beam.b2{left:88%; animation-delay:2.3s;} .beam.b3{left:50%; animation-delay:4.1s; opacity:0.5;}
+  @keyframes sway{0%,100%{transform:rotate(-6deg);} 50%{transform:rotate(6deg);}}
+  @media (prefers-reduced-motion: reduce){ .beam,.confetti-piece,.live-dot{animation:none !important;} }
+
+  .eyebrow{font-family:var(--font-mono); letter-spacing:3px; font-size:11.5px; color:var(--gold); text-transform:uppercase; position:relative; z-index:2;}
+  .hero h1{
+    position:relative; z-index:2; font-family:var(--font-display); font-size:clamp(48px, 12vw, 92px);
+    letter-spacing:2px; line-height:0.95; margin-top:8px;
+    background:linear-gradient(180deg,#fff, #cfd9d5 60%, var(--gold));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero p.sub{position:relative; z-index:2; color:var(--muted); font-size:14px; margin-top:6px;}
+
+  .facts-strip{
+    position:relative; z-index:2; margin-top:18px; height:20px; overflow:hidden;
+  }
+  .facts-strip .fact{
+    font-family:var(--font-mono); font-size:12px; color:var(--blue); letter-spacing:0.3px;
+    animation:fact-cycle 16s infinite;
+    opacity:0; position:absolute; width:100%; left:0;
+  }
+  .facts-strip .fact:nth-child(1){animation-delay:0s;}
+  .facts-strip .fact:nth-child(2){animation-delay:4s;}
+  .facts-strip .fact:nth-child(3){animation-delay:8s;}
+  .facts-strip .fact:nth-child(4){animation-delay:12s;}
+  @keyframes fact-cycle{
+    0%{opacity:0;} 3%{opacity:1;} 22%{opacity:1;} 25%{opacity:0;} 100%{opacity:0;}
+  }
+
+  .countdown-wrap{position:relative; z-index:2; margin:24px auto 0; max-width:420px; background:var(--card); border:1px solid var(--card-line); border-radius:14px; padding:16px 18px;}
+  .countdown-label{font-size:12px; color:var(--muted); margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;}
+  .live-dot{width:7px; height:7px; border-radius:50%; background:var(--red); display:inline-block; margin-left:6px; animation:pulse 1.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.4;}}
+  .countdown-match{font-family:var(--font-display); font-size:26px; letter-spacing:1px; margin-bottom:10px;}
+  .countdown-clock{font-family:var(--font-mono); font-size:clamp(26px,7vw,34px); letter-spacing:1px; color:var(--gold);}
+  .countdown-clock span.unit{font-size:11px; color:var(--muted); display:block; letter-spacing:1px; margin-top:2px;}
+  .clock-grid{display:flex; gap:14px; justify-content:center;}
+
+  /* ---------- Ticker ---------- */
+  .ticker-wrap{background:var(--bg2); border-bottom:1px solid var(--card-line); overflow:hidden; white-space:nowrap; padding:10px 0;}
+  .ticker{display:inline-flex; gap:28px; animation:scroll-ticker 42s linear infinite; padding-right:28px;}
+  @keyframes scroll-ticker{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+  .ticker-item{font-family:var(--font-mono); font-size:13px; color:var(--muted); display:inline-flex; align-items:center; gap:8px;}
+  .ticker-item b.winner{color:var(--gold); font-weight:700;}
+  .ticker-item b.loser{color:var(--dim); font-weight:500;}
+  .ticker-item .score{color:var(--text); font-weight:700;}
+  .trophy{font-size:11px;}
+
+  /* ---------- Sections ---------- */
+  .section{max-width:640px; margin:0 auto; padding:32px 16px;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:16px;}
+  .section-head h2{font-family:var(--font-display); font-size:30px; letter-spacing:1px;}
+  .section-head span{font-family:var(--font-mono); font-size:11px; color:var(--muted);}
+
+  .tabs{display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; margin-bottom:16px; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex:none; font-size:13px; font-weight:600; color:var(--muted); background:var(--card); border:1px solid var(--card-line); padding:8px 16px; border-radius:999px; cursor:pointer; transition:all .2s;}
+  .tab.active{color:#07130d; background:var(--gold); border-color:var(--gold);}
+
+  /* Match cards */
+  .match-card{background:var(--card); border:1px solid var(--card-line); border-radius:14px; padding:14px 16px; margin-bottom:10px; display:flex; flex-direction:column; gap:10px; position:relative; overflow:hidden;}
+  .match-top{display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11px; color:var(--muted);}
+  .status-pill{padding:2px 9px; border-radius:999px; font-size:10px; letter-spacing:0.5px;}
+  .status-pill.final{background:rgba(31,143,90,0.18); color:#5fd39a;}
+  .status-pill.scheduled{background:rgba(232,185,77,0.15); color:var(--gold);}
+  .status-pill.live{background:rgba(226,86,79,0.18); color:#ff8b85;}
+  .match-teams{display:flex; align-items:center; justify-content:space-between;}
+  .team{display:flex; align-items:center; gap:10px; width:42%;}
+  .team.away{flex-direction:row-reverse; text-align:left;}
+  .team .name{font-weight:600; font-size:14.5px; transition:color .2s;}
+  .team.winner .name{color:var(--gold); font-weight:800;}
+  .team.loser .name{color:var(--dim);}
+  .flag-chip{
+    width:38px; height:38px; border-radius:50%; background:var(--bg2);
+    display:flex; align-items:center; justify-content:center; font-size:19px; flex:none;
+    border:2px solid var(--conf-color, var(--card-line));
+  }
+  .score-box{font-family:var(--font-display); font-size:30px; letter-spacing:2px; color:var(--text); min-width:70px; text-align:center;}
+  .score-box .dash{color:var(--muted); font-size:20px;}
+  .live-minute{font-family:var(--font-mono); font-size:13px; color:var(--red); min-width:70px; text-align:center;}
+  .prob-bar{display:flex; height:6px; border-radius:4px; overflow:hidden; background:var(--bg2);}
+  .prob-seg{height:100%;}
+  .prob-labels{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:var(--muted);}
+
+  /* Standings */
+  .group-table{width:100%; border-collapse:collapse; background:var(--card); border-radius:14px; overflow:hidden; border:1px solid var(--card-line);}
+  .group-table th{font-family:var(--font-mono); font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; padding:10px 6px; text-align:center; border-bottom:1px solid var(--card-line);}
+  .group-table th:first-child, .group-table td:first-child{text-align:right; padding-right:12px;}
+  .group-table td{padding:10px 6px; text-align:center; font-size:13px; border-bottom:1px solid var(--card-line); vertical-align:top;}
+  .group-table tr:last-child td{border-bottom:none;}
+  .group-table td.name{padding-top:12px;}
+  .team-name-row{display:flex; align-items:center; gap:8px; font-weight:600; font-size:13.5px;}
+  .rank-num{font-family:var(--font-mono); color:var(--muted); font-size:12px; width:14px; display:inline-block;}
+  .flag-mini{font-size:16px; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--bg2); border:2px solid var(--conf-color, var(--card-line)); flex:none;}
+  .tag-line{margin-top:4px; margin-right:34px; font-family:var(--font-mono); font-size:9.5px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;}
+  .qtag{padding:1px 7px; border-radius:999px; font-size:9px;}
+  .qtag.qualified{background:rgba(31,143,90,0.2); color:#5fd39a;}
+  .qtag.out{background:rgba(226,86,79,0.15); color:#ff8b85;}
+  .qtag.pending{background:rgba(232,185,77,0.15); color:var(--gold);}
+  .next-line{color:var(--muted); font-size:9.5px;}
+  .pts{font-family:var(--font-mono); font-weight:700; color:var(--gold);}
+  .legend{display:flex; flex-wrap:wrap; gap:12px; font-size:11px; color:var(--muted); margin-top:14px;}
+  .legend .dot{width:9px; height:9px; border-radius:50%; display:inline-block; margin-left:5px;}
+
+  /* Donation */
+  .donate-card{
+    background:linear-gradient(135deg, var(--card), var(--bg2));
+    border:1px solid var(--card-line); border-radius:16px; padding:22px; text-align:center;
+  }
+  .donate-card .icon{font-size:34px; margin-bottom:8px;}
+  .donate-card h3{font-family:var(--font-display); font-size:24px; letter-spacing:1px; margin-bottom:6px;}
+  .donate-card p{color:var(--muted); font-size:13px; line-height:1.7; max-width:420px; margin:0 auto 16px;}
+  .donate-btn{
+    background:var(--gold); color:#07130d; border:none; padding:12px 28px; border-radius:999px;
+    font-weight:700; font-size:14px; cursor:pointer; transition:transform .15s;
+  }
+  .donate-btn:hover{transform:translateY(-2px);}
+  .donate-btn:focus-visible{outline:2px solid var(--text); outline-offset:3px;}
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(4,8,13,0.82); display:none; align-items:center; justify-content:center; z-index:50; padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:var(--card); border:1px solid var(--card-line); border-radius:18px; padding:24px; max-width:380px; width:100%; text-align:center; position:relative;
+  }
+  .modal-close{position:absolute; top:12px; left:12px; background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer;}
+  .modal-box h3{font-family:var(--font-display); font-size:22px; margin-bottom:12px;}
+  .qr-box{background:#fff; border-radius:12px; padding:10px; display:inline-block; margin-bottom:14px;}
+  .qr-box img{width:180px; height:180px; display:block;}
+  .addr-row{
+    background:var(--bg2); border:1px solid var(--card-line); border-radius:10px; padding:10px 12px;
+    display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .addr-row code{font-family:var(--font-mono); font-size:11px; color:var(--gold); word-break:break-all; flex:1; text-align:left; direction:ltr;}
+  .copy-btn{background:var(--bg); border:1px solid var(--card-line); color:var(--text); border-radius:8px; padding:6px 10px; font-size:11px; cursor:pointer; flex:none;}
+  .copy-btn.copied{background:var(--turf); color:#fff;}
+  .modal-note{font-size:11.5px; color:var(--muted); line-height:1.7; text-align:right;}
+
+  footer{text-align:center; padding:30px 16px 60px; color:var(--muted); font-size:12px; font-family:var(--font-mono);}
+  footer .ball{font-size:16px;}
+
+  @media (max-width:380px){
+    .team .name{font-size:12.5px;}
+    .score-box{font-size:24px; min-width:56px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
+    <div class="eyebrow">FIFA WORLD CUP · المكسيك · أمريكا · كندا</div>
+    <h1>كأس العالم<br>2026</h1>
+    <p class="sub">أول نسخة بـ 48 منتخب — 104 مباراة — أول دور للـ32 في تاريخ البطولة</p>
+    <div class="facts-strip">
+      <div class="fact">⚽ حفل الافتتاح في استاد أزتيكا بمكسيكو سيتي</div>
+      <div class="fact">🏆 النهائي سيُقام في استاد ميتلايف بنيوجيرزي</div>
+      <div class="fact">🌎 أول بطولة تُستضاف في 3 دول معًا</div>
+      <div class="fact">🔥 12 مجموعة × 4 منتخبات — يتأهل أول مركزين + أفضل الثوالث</div>
+    </div>
+    <div class="countdown-wrap">
+      <div class="countdown-label"><span><span class="live-dot"></span>المباراة القادمة</span><span id="cd-date"></span></div>
+      <div class="countdown-match" id="cd-match">— vs —</div>
+      <div class="clock-grid" id="cd-clock">
+        <div>--<span class="unit">يوم</span></div><div>--<span class="unit">سا</span></div>
+        <div>--<span class="unit">دق</span></div><div>--<span class="unit">ثا</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+
+  <div class="section" id="matches-section">
+    <div class="section-head"><h2>المباريات</h2><span>بتوقيت تونس</span></div>
+    <div class="tabs" id="match-tabs">
+      <div class="tab active" data-filter="all">الكل</div>
+      <div class="tab" data-filter="scheduled">القادمة</div>
+      <div class="tab" data-filter="final">النتائج</div>
+    </div>
+    <div id="match-list"></div>
+  </div>
+
+  <div class="section" id="groups-section">
+    <div class="section-head"><h2>المجموعات</h2><span>أول مركزين يتأهلون</span></div>
+    <div class="tabs" id="group-tabs"></div>
+    <table class="group-table">
+      <thead><tr><th style="text-align:right;">المنتخب</th><th>ف</th><th>خ</th><th>ت</th><th>نقاط</th></tr></thead>
+      <tbody id="group-body"></tbody>
+    </table>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--uefa);"></span>UEFA</span>
+      <span><span class="dot" style="background:var(--conmebol);"></span>CONMEBOL</span>
+      <span><span class="dot" style="background:var(--concacaf);"></span>CONCACAF</span>
+      <span><span class="dot" style="background:var(--caf);"></span>CAF</span>
+      <span><span class="dot" style="background:var(--afc);"></span>AFC</span>
+      <span><span class="dot" style="background:var(--ofc);"></span>OFC</span>
+    </div>
+  </div>
+
+  <div class="section" id="donate-section">
+    <div class="donate-card">
+      <div class="icon">☕</div>
+      <h3>دعم المطوّر</h3>
+      <p>
+        هذا خيار تبرّع للمطوّر. الموقع مجاني بالكامل ولن يكون هناك أي إلزام من أي نوع.
+        إذا أردت دعمي فتفضّل، وإذا كانت حالتك المادية لا تسمح فلا داعي أبدًا — وجودك هنا وتصفّحك للموقع كافٍ ويسعدني. شكرًا لك 🙏
+      </p>
+      <button class="donate-btn" id="donate-open">تبرّع بعملة USDT ☕</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="donate-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="donate-close">✕</button>
+      <h3>تبرّع عبر USDT</h3>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=TVd5wpMUXf2jc342Hw817W8eF29JrVgQtj" alt="QR code لعنوان المحفظة">
+      </div>
+      <div class="addr-row">
+        <code id="wallet-addr">TVd5wpMUXf2jc342Hw817W8eF29JrVgQtj</code>
+        <button class="copy-btn" id="copy-addr">نسخ</button>
+      </div>
+      <p class="modal-note">
+        شبكة: <b>TRC20 (Tron)</b> — تأكد أن محفظتك ترسل USDT عبر شبكة TRC20 بالضبط،
+        لأن إرسالها بشبكة خاطئة يفقدها بلا رجعة. هذا خيار اختياري بالكامل، ولا إلزام على أي زائر بالتبرّع.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="ball">⚽</div>
+    صُنعت بحب لمتابعي الكرة — البيانات تقريبية وتُحدَّث يدويًا
+  </footer>
+
+<script>
+const teamMeta = {
+  "بلجيكا":{flag:"🇧🇪", conf:"uefa"}, "السنغال":{flag:"🇸🇳", conf:"caf"},
+  "الولايات المتحدة":{flag:"🇺🇸", conf:"concacaf"}, "البوسنة والهرسك":{flag:"🇧🇦", conf:"uefa"},
+  "إسبانيا":{flag:"🇪🇸", conf:"uefa"}, "النمسا":{flag:"🇦🇹", conf:"uefa"},
+  "البرتغال":{flag:"🇵🇹", conf:"uefa"}, "كرواتيا":{flag:"🇭🇷", conf:"uefa"},
+  "سويسرا":{flag:"🇨🇭", conf:"uefa"}, "الجزائر":{flag:"🇩🇿", conf:"caf"},
+  "أستراليا":{flag:"🇦🇺", conf:"afc"}, "مصر":{flag:"🇪🇬", conf:"caf"},
+  "الأرجنتين":{flag:"🇦🇷", conf:"conmebol"}, "الرأس الأخضر":{flag:"🇨🇻", conf:"caf"},
+  "كولومبيا":{flag:"🇨🇴", conf:"conmebol"}, "غانا":{flag:"🇬🇭", conf:"caf"},
+  "كندا":{flag:"🇨🇦", conf:"concacaf"}, "المغرب":{flag:"🇲🇦", conf:"caf"},
+  "باراغواي":{flag:"🇵🇾", conf:"conmebol"}, "فرنسا":{flag:"🇫🇷", conf:"uefa"},
+  "البرازيل":{flag:"🇧🇷", conf:"conmebol"}, "النرويج":{flag:"🇳🇴", conf:"uefa"},
+  "المكسيك":{flag:"🇲🇽", conf:"concacaf"}, "إنجلترا":{flag:"🏴", conf:"uefa"},
+  "جنوب أفريقيا":{flag:"🇿🇦", conf:"caf"}, "كوريا الجنوبية":{flag:"🇰🇷", conf:"afc"},
+  "التشيك":{flag:"🇨🇿", conf:"uefa"}, "قطر":{flag:"🇶🇦", conf:"afc"},
+  "اسكتلندا":{flag:"🏴", conf:"uefa"}, "هايتي":{flag:"🇭🇹", conf:"concacaf"},
+  "تركيا":{flag:"🇹🇷", conf:"uefa"}, "ألمانيا":{flag:"🇩🇪", conf:"uefa"},
+  "ساحل العاج":{flag:"🇨🇮", conf:"caf"}, "الإكوادور":{flag:"🇪🇨", conf:"conmebol"},
+  "كوراساو":{flag:"🇨🇼", conf:"concacaf"}, "هولندا":{flag:"🇳🇱", conf:"uefa"},
+  "اليابان":{flag:"🇯🇵", conf:"afc"}, "السويد":{flag:"🇸🇪", conf:"uefa"},
+  "تونس":{flag:"🇹🇳", conf:"caf"}, "إيران":{flag:"🇮🇷", conf:"afc"},
+  "نيوزيلندا":{flag:"🇳🇿", conf:"ofc"}, "الأوروغواي":{flag:"🇺🇾", conf:"conmebol"},
+  "السعودية":{flag:"🇸🇦", conf:"afc"}, "العراق":{flag:"🇮🇶", conf:"afc"},
+  "الأردن":{flag:"🇯🇴", conf:"afc"}, "الكونغو الديمقراطية":{flag:"🇨🇩", conf:"caf"},
+  "أوزبكستان":{flag:"🇺🇿", conf:"afc"}, "بنما":{flag:"🇵🇦", conf:"concacaf"},
+};
+const confColor = {uefa:"var(--uefa)", conmebol:"var(--conmebol)", concacaf:"var(--concacaf)", caf:"var(--caf)", afc:"var(--afc)", ofc:"var(--ofc)"};
+
+const matches = [
+  {home:"بلجيكا",away:"السنغال",hs:3,as:2,status:"final",start:"2026-07-01T20:00:00Z"},
+  {home:"الولايات المتحدة",away:"البوسنة والهرسك",hs:2,as:0,status:"final",start:"2026-07-02T00:00:00Z"},
+  {home:"إسبانيا",away:"النمسا",hs:3,as:0,status:"final",start:"2026-07-02T19:00:00Z"},
+  {home:"البرتغال",away:"كرواتيا",hs:2,as:1,status:"final",start:"2026-07-02T23:00:00Z"},
+  {home:"سويسرا",away:"الجزائر",hs:2,as:0,status:"final",start:"2026-07-03T03:00:00Z"},
+  {home:"أستراليا",away:"مصر",hs:1,as:1,status:"final",start:"2026-07-03T18:00:00Z"},
+  {home:"الأرجنتين",away:"الرأس الأخضر",hs:3,as:2,status:"final",start:"2026-07-03T22:00:00Z"},
+  {home:"كولومبيا",away:"غانا",hs:1,as:0,status:"final",start:"2026-07-04T01:30:00Z"},
+  {home:"كندا",away:"المغرب",hs:0,as:3,status:"final",start:"2026-07-04T17:00:00Z"},
+  {home:"باراغواي",away:"فرنسا",hs:0,as:1,status:"final",start:"2026-07-04T21:00:00Z"},
+  {home:"البرازيل",away:"النرويج",status:"scheduled",start:"2026-07-05T20:00:00Z",prob:[54.3,25,20.7]},
+  {home:"المكسيك",away:"إنجلترا",status:"scheduled",start:"2026-07-06T00:00:00Z",prob:[30.4,29.8,39.8]},
+  {home:"البرتغال",away:"إسبانيا",status:"scheduled",start:"2026-07-06T19:00:00Z",prob:[24.3,25.9,49.8]},
+  {home:"الولايات المتحدة",away:"بلجيكا",status:"scheduled",start:"2026-07-07T00:00:00Z",prob:[36,28.1,35.9]},
+  {home:"الأرجنتين",away:"مصر",status:"scheduled",start:"2026-07-07T16:00:00Z",prob:[69.5,20,10.5]},
+  {home:"سويسرا",away:"كولومبيا",status:"scheduled",start:"2026-07-07T20:00:00Z",prob:[27.1,30.4,42.5]},
+  {home:"فرنسا",away:"المغرب",status:"scheduled",start:"2026-07-09T20:00:00Z",prob:[61.6,23,15.4]},
+];
+
+const groups = {
+  A:[["المكسيك",3,0,0,9],["جنوب أفريقيا",1,1,1,4],["كوريا الجنوبية",1,2,0,3],["التشيك",0,2,1,1]],
+  B:[["سويسرا",2,0,1,7],["كندا",1,1,1,4],["ال
